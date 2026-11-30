@@ -148,10 +148,16 @@ def sync_to_google_sheet_kesehatan(df_target, nama_tab_sheet, cabang_nama, is_ic
 
         if is_icon:
             sheet_url = st.secrets["SPREADSHEET_URL_KES_ICON"]
-            col_key_search = 8   # Kolom H: VIRTUAL ACCOUNT BANK MANDIRI
-            col_spk = 4          # Kolom D: NO KONTRAK
-            col_tk = 11          # Kolom K: Jumlah TK
-            col_iuran = 13       # Kolom M: Total Tagihan
+            if mode_sync == "SESUAI_SPK":
+                col_spk = 4          # Kolom D: NO KONTRAK
+                col_key_search = 10  # Kolom J: VIRTUAL ACCOUNT BANK MANDIRI
+                col_tk = 11          # Kolom K: JUMLAH TK
+                col_iuran = 12       # Kolom L: IURAN
+            else:
+                col_spk = 3          # Kolom C: NO KONTRAK
+                col_key_search = 7   # Kolom G: VIRTUAL ACCOUNT BANK MANDIRI
+                col_tk = 8           # Kolom H: JUMLAH TK DI INVOICE
+                col_iuran = 9        # Kolom I: IURAN NOVEMBER
         else:
             sheet_url = st.secrets["SPREADSHEET_URL_KES"]
             col_key_search = 8   # Kolom H: Nomor VA di sheet HPI
